@@ -1,0 +1,14 @@
+[
+  {
+    "id": "agent-001",
+    "task": "Check the status of an order",
+    "expected_tools": ["get_order_status"],
+    "completed": true
+  },
+  {
+    "id": "agent-002",
+    "task": "Cancel an order",
+    "expected_tools": ["get_order_status", "cancel_order"],
+    "completed": true
+  }
+]

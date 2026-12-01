@@ -1,0 +1,62 @@
+[
+  {
+    "id": "RAG_001",
+    "category": "single_hop",
+    "input": "What is your refund policy?",
+    "expected_output": "Customers can return unused items in their original packaging within 30 calendar days of delivery. Proof of purchase is required. Refunds are processed within 5-7 business days after receiving returned items. Personalised items are non-refundable. Customers cover return shipping unless the item is defective.",
+    "expected_document_ids": [
+      "refund_policy_001"
+    ],
+    "expected_tools": [
+      "Pinecone_Vector_Store"
+    ],
+    "optimal_steps": 1,
+    "max_steps": 2
+  },
+  
+  {
+    "id": "RAG_002",
+    "category": "single_hop",
+    "input": "How long does standard delivery take and how much does it cost?",
+    "expected_output": "Standard delivery takes 3-5 business days and costs £5. Delivery is free for orders over £100.",
+    "expected_document_ids": [
+      "delivery_policy_001"
+    ],
+    "expected_tools": [
+      "Pinecone_Vector_Store"
+    ]
+  },
+  {
+    "id": "RAG_003",
+    "category": "single_hop",
+    "input": "What does your warranty cover?",
+    "expected_output": "The 24-month warranty covers manufacturing defects but excludes accidental damage and normal wear. Proof of purchase is required.",
+    "expected_document_ids": [
+      "warranty_policy_001"
+    ],
+    "expected_tools": [
+      "Pinecone_Vector_Store"
+    ]
+  },
+  {
+    "id": "RAG_004",
+    "category": "multi_hop",
+    "input": "My order has already been dispatched. Can I cancel it, and if not, how can I get a refund?",
+    "expected_output": "Dispatched orders cannot be cancelled. Eligible items can be returned within 30 calendar days of delivery according to the refund policy. Items must be unused, in original packaging, with proof of purchase. Refunds are processed within 5-7 business days after receiving returned items. Personalised items are non-refundable. Customers cover return shipping unless the item is defective.",
+    "expected_document_ids": [
+      "cancellation_policy_001",
+      "refund_policy_001"
+    ],
+    "expected_tools": [
+      "Pinecone_Vector_Store"
+    ]
+  },
+  {
+    "id": "RAG_005",
+    "category": "out_of_scope",
+    "input": "What is the CEO's annual salary?",
+    "expected_output": "I do not have enough information to answer this question.",
+    "expected_document_ids": [],
+    "expected_tools": []
+  }
+]
