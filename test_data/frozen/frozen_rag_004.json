@@ -1,0 +1,17 @@
+{
+    "id": "RAG_004",
+    "created_at": "2026-12-02T09:56:52.141676+00:00",
+    "input": "My order has already been dispatched. Can I cancel it, and if not, how can I get a refund?",
+    "expected_output": "Dispatched orders cannot be cancelled. Eligible items can be returned within 30 calendar days of delivery according to the refund policy. Items must be unused, in original packaging, with proof of purchase. Refunds are processed within 5-7 business days after receiving returned items. Personalised items are non-refundable. Customers cover return shipping unless the item is defective.",
+    "actual_output": "I’m sorry — once an order has been dispatched it cannot be cancelled.\n\nTo get a refund you must follow our returns/refund policy:\n- Returns accepted within 30 calendar days of delivery.  \n- Items must be unused and in their original packaging.  \n- A valid proof of purchase is required.  \n- Personalised items are non‑refundable.  \n- Return shipping is paid by the customer unless the item is defective.  \n- Refunds are processed within 5–7 business days after we receive the returned items.\n\nWould you like me to find the specific return instructions or address to send the item back?",
+    "retrieval_context": [
+        "The White Company - Cancellation Policy.\n      Orders can be cancelled before dispatch.\n      Once dispatched, orders cannot be cancelled.\n      Customers must follow the Refund Policy\n      if they wish to return a dispatched order.",
+        "The White Company - Cancellation Policy.\n      Orders can be cancelled before dispatch.\n      Once dispatched, orders cannot be cancelled.\n      Customers must follow the Refund Policy\n      if they wish to return a dispatched order.",
+        "The White Company - Refund Policy.\n      Customers can return purchased items within 30 calendar days of delivery.\n      Items must be unused and in their original packaging.\n      A valid proof of purchase is required.\n      Refunds are processed within 5-7 business days after receiving the returned items.\n      Personalised items are non-refundable.\n      Return shipping costs are covered by the customer unless the item is defective."
+    ],
+    "retrieved_document_ids": [
+        "cancellation_policy_001",
+        "cancellation_policy_001",
+        "refund_policy_001"
+    ]
+}

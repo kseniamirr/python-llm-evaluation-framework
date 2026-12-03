@@ -1,11 +1,12 @@
 
+import json
+from pathlib import Path
+
 from deepeval.test_case import LLMTestCase
 
-from utils.response_parser import ResponseParser
-from utils.data_loader import load_test_data
+from config.settings import Settings
 from evaluators.rag_metrics import RAGMetrics
 from evaluators.statistical_metrics import StatisticalMetrics
-
 
 NUMBER_OF_RUNS = 5
 
@@ -15,35 +16,24 @@ METRIC_FACTORIES = {
 }
 
 
-def test_judge_stability(n8n_client):
+def test_judge_stability():
 
-    cases = load_test_data("rag_cases.json")
+    # Load frozen dataset
 
-    case = next(
-        case for case in cases
-        if case["id"] == "RAG_004"
+    project_root = Path(__file__).resolve().parents[1]
+
+    file_path = (
+        project_root
+        / "test_data"
+        / "frozen"
+        / "frozen_rag_004.json"
     )
 
-    # Call AI Agent only once
+    with open(file_path, encoding="utf-8") as file:
+        case = json.load(file)
 
-    response = n8n_client.send_message(case["input"])
-
-    parser = ResponseParser(response)
-
-    actual_output = parser.get_actual_output()
-    retrieval_context = parser.get_retrieval_context()
-
-    assert actual_output.strip(), "Empty agent response"
-    assert retrieval_context, "Empty retrieval context"
-
-    # Freeze evaluation data
-
-    test_case = LLMTestCase(
-        input=case["input"],
-        actual_output=actual_output,
-        expected_output=case["expected_output"],
-        retrieval_context=retrieval_context
-    )
+    assert case["actual_output"].strip()
+    assert case["retrieval_context"]
 
     metric_scores = {
         name: [] for name in METRIC_FACTORIES
@@ -51,18 +41,24 @@ def test_judge_stability(n8n_client):
 
     run_results = []
 
-    # Evaluate the same response multiple times
+    # Evaluate frozen data multiple times
 
     for run in range(NUMBER_OF_RUNS):
 
         print(f"\n========== JUDGE RUN {run + 1} ==========")
+
+        test_case = LLMTestCase(
+            input=case["input"],
+            actual_output=case["actual_output"],
+            expected_output=case["expected_output"],
+            retrieval_context=case["retrieval_context"]
+        )
 
         current_run_results = []
 
         for name, factory in METRIC_FACTORIES.items():
 
             metric = factory()
-
             metric.measure(test_case)
 
             score = metric.score
@@ -78,7 +74,7 @@ def test_judge_stability(n8n_client):
 
         run_results.append(all(current_run_results))
 
-    # Statistical Evaluation
+    # Statistical evaluation
 
     pass_rate = StatisticalMetrics.pass_rate(
         run_results
@@ -92,6 +88,10 @@ def test_judge_stability(n8n_client):
     print("\n========== JUDGE STABILITY REPORT ==========")
 
     print(f"Test Case: {case['id']}")
+    print(f"Dataset: {file_path.name}")
+    print(f"Dataset Created: {case['created_at']}")
+    print(f"Judge Model: {Settings.EVALUATION_MODEL}")
+    print(f"Temperature: {Settings.EVALUATION_TEMPERATURE}")
     print(f"Total Runs: {len(run_results)}")
     print(f"Passed Runs: {sum(run_results)}")
     print(f"Pass Rate: {pass_rate:.2%}")
@@ -99,9 +99,7 @@ def test_judge_stability(n8n_client):
 
     for name, scores in metric_scores.items():
 
-        mean_score = StatisticalMetrics.mean_score(
-            scores
-        )
+        mean_score = StatisticalMetrics.mean_score(scores)
 
         std_dev = StatisticalMetrics.standard_deviation(
             scores

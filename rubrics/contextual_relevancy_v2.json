@@ -1,0 +1,66 @@
+
+{
+    "name": "Contextual Relevancy",
+    "version": "2.0.0",
+    "description": "Statement-level relevance evaluation with explicit decision rules and labeled examples",
+
+    "relevant_criteria": [
+        "The statement directly answers any part of the user's question.",
+        "The statement describes a necessary step for completing the requested action.",
+        "The statement specifies applicable eligibility requirements.",
+        "The statement describes applicable costs, conditions, limitations or exceptions.",
+        "The statement provides information necessary to complete the user's request."
+    ],
+
+    "irrelevant_criteria": [
+        "The statement concerns an unrelated topic.",
+        "The statement describes a scenario that does not apply to the user's situation and does not help answer the question.",
+        "The statement does not contribute to answering any part of the user's request."
+    ],
+
+    "evaluation_rules": [
+        "Consider all parts of a multi-part user question.",
+        "Evaluate each statement independently.",
+        "Relevance includes both direct and indirect information that helps the user complete the requested action.",
+        "Applicable costs, fees, deadlines, eligibility requirements and exceptions are relevant even when not explicitly requested.",
+        "Do not classify information as irrelevant solely because the user did not explicitly ask about that specific detail.",
+        "When evaluating a process, consider all applicable stages and conditions of that process.",
+        "If a statement satisfies any relevant criterion, classify it as yes unless it clearly concerns an unrelated or inapplicable scenario.",
+        "Do not use external knowledge."
+    ],
+
+    "examples": [
+        {
+            "input": "How can I exchange a damaged product?",
+            "statement": "Customers must provide photographic evidence of the damage.",
+            "verdict": "yes",
+            "reason": "Evidence requirements are relevant conditions of the exchange process."
+        },
+        {
+            "input": "How can I exchange a damaged product?",
+            "statement": "Customers must pay a processing fee for eligible exchanges.",
+            "verdict": "yes",
+            "reason": "Applicable costs are relevant to completing the requested action even if the user did not explicitly ask about fees."
+        },
+        {
+            "input": "How can I claim a warranty?",
+            "statement": "Warranty claims are processed within ten business days.",
+            "verdict": "yes",
+            "reason": "Processing timelines are relevant to the requested process."
+        },
+        {
+            "input": "How can I claim a warranty?",
+            "statement": "Express delivery costs twelve pounds.",
+            "verdict": "no",
+            "reason": "The statement concerns an unrelated delivery service."
+        },
+        {
+            "input": "Can I modify an order that has already been shipped?",
+            "statement": "Orders can be modified before payment.",
+            "verdict": "no",
+            "reason": "The statement describes a condition that does not apply to the user's current situation."
+        }
+    ],
+
+    "threshold": 0.7
+}

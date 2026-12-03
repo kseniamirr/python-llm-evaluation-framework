@@ -1,0 +1,26 @@
+
+{
+    "name": "Contextual Relevancy",
+    "version": "1.0.0",
+    "description": "Statement-level relevance evaluation for customer support RAG",
+    "relevant_criteria": [
+        "The statement directly answers any part of the user's question.",
+        "The statement describes a necessary step for completing the requested action.",
+        "The statement specifies applicable eligibility requirements.",
+        "The statement describes applicable costs, conditions, limitations or exceptions.",
+        "The statement provides information necessary to complete the user's request."
+    ],
+    "irrelevant_criteria": [
+        "The statement concerns an unrelated topic.",
+        "The statement describes a scenario that does not apply to the user's situation and does not help answer the question.",
+        "The statement does not contribute to answering any part of the user's request."
+    ],
+    "evaluation_rules": [
+        "Consider all parts of a multi-part user question.",
+        "Evaluate each statement independently.",
+        "Do not require the user to explicitly ask about every applicable policy condition.",
+        "Do not penalize relevant information simply because it provides additional details.",
+        "Do not use external knowledge."
+    ],
+    "threshold": 0.7
+}
